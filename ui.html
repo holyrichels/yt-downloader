@@ -1,0 +1,75 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><style>
+:root{--bg:#0f0b1a;--card:#19142a;--line:#2e2648;--tx:#f1eefa;--mu:#9d96b8;--ac:#8b5cf6;--al:#a78bfa;color-scheme:dark}
+.light{--bg:#f6f3ff;--card:#fff;--line:#ddd3f7;--tx:#1c1530;--mu:#6b6488;color-scheme:light}
+*{box-sizing:border-box;margin:0;font-family:"Segoe UI",sans-serif}
+body{background:var(--bg);color:var(--tx);width:852px;overflow-x:hidden}
+.w{padding:0 36px}button,select{cursor:pointer;color:inherit;font-size:15px;background:none;border:0}
+header{display:flex;align-items:center;gap:18px;height:94px}.logo{font-size:19px;font-weight:700;margin-right:20px}.logo b,h1 b,a{color:var(--al)}
+.logo i{display:inline-block;width:30px;height:34px;background:var(--ac);clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:middle;margin-right:12px}
+nav{padding:9px 20px;border-radius:20px;color:var(--mu);cursor:pointer}nav.on{background:#8b5cf633;color:var(--tx)}
+.round{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);margin-left:auto}
+.hero{height:362px;position:relative;padding-top:86px}h1{font-size:52px;line-height:1.1;position:relative;z-index:1}.hero p{font-size:22px;line-height:1.4;color:var(--mu);margin-top:20px}
+#art{position:absolute;right:-36px;top:0;width:440px;height:370px;object-fit:contain;object-position:bottom}
+.doodle{position:absolute;color:var(--al);font-size:44px;opacity:.6}
+.bar{display:flex;align-items:center;gap:18px;height:86px;padding:0 15px 0 28px;border-radius:26px;background:var(--card);border:1px solid var(--line);position:relative;box-shadow:0 0 40px #8b5cf630}
+.bar input{flex:1;background:none;border:0;outline:0;color:var(--tx);font-size:18px}
+#go{width:150px;height:58px;border-radius:16px;background:var(--ac);color:#fff;font-weight:600;font-size:17px}#go:disabled{opacity:.5}
+.pills{display:flex;justify-content:center;gap:18px;margin:26px 0 12px}
+.pill{height:54px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;padding:0 16px;gap:8px;min-width:146px}
+.pill.on{border-color:var(--al)}.pill select{outline:0;flex:1}option{background:var(--card)}.sep{width:1px;background:var(--line)}
+#folder,#status{text-align:center;color:var(--mu);font-size:13px;min-height:22px;overflow-wrap:anywhere}#folder a{cursor:pointer}
+.prog{height:6px;border-radius:3px;background:var(--line);margin:8px 0 26px;overflow:hidden}#fill{height:100%;width:0;background:var(--ac)}
+.three{display:flex;gap:19px;align-items:center}.box{flex:1;height:186px;border-radius:24px;background:var(--card);border:1px solid var(--line);text-align:center;padding-top:22px;position:relative}
+.box em{display:block;font-style:normal;font-size:38px;height:58px;color:var(--al)}.box h3{font-size:18px}.box p{color:var(--mu);font-size:14px;margin-top:8px;line-height:1.6}
+h2{font-size:38px;margin:92px 0 60px;display:flex;justify-content:space-between}h2 span{font:28px "Segoe Print",cursive;color:var(--al);transform:rotate(-7deg)}
+.num{position:absolute;top:-18px;left:calc(50% - 16px);width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;line-height:32px;font-weight:700}
+.arr{color:var(--al);font-size:28px}
+.hist{margin-top:72px;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:600}
+.item{display:flex;gap:28px;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.item img{width:202px;height:108px;object-fit:cover;border-radius:12px}.info{flex:1;min-width:0;color:var(--mu);font-size:14px;line-height:2.2}
+.info h4{color:var(--tx);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);margin-left:-14px}
+footer{position:relative;height:320px}footer svg{position:absolute;bottom:0;left:0;width:852px;height:320px}
+footer div{position:absolute;bottom:50px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:center}footer small{display:block;color:var(--mu);font-weight:400;margin-left:46px}
+</style><body>
+<div class="w"><header><div class="logo"><i></i>YT<b>Downloader</b></div>
+<nav class="on" onclick="scrollTo({top:0,behavior:'smooth'})">Главная</nav><nav onclick="H.scrollIntoView({behavior:'smooth'})">История</nav><nav onclick="about()">О нас</nav>
+<button class="round" title="Тема" onclick="document.documentElement.classList.toggle('light')">☼</button></header>
+<div class="hero"><img id="art" hidden><span class="doodle" style="right:40px;top:30px">♕</span><span class="doodle" style="right:390px;top:280px">♡</span><span class="doodle" style="right:0;top:240px">✦</span>
+<h1>Скачивай видео<br>с <b>YouTube</b> легко</h1><p>Быстро. Без лишних действий.<br>В высоком качестве.</p></div>
+<div class="bar"><span style="font-size:28px">🔗</span><input id="url" placeholder="Вставьте ссылку на видео с YouTube..."><button id="go">⤓ Скачать</button></div>
+<div class="pills"><label class="pill on" id="pv">🎥 <select id="type"><option>Видео</option></select></label>
+<label class="pill"><select id="q"><option value="0">Лучшее</option></select></label><span class="sep"></span>
+<label class="pill" id="pa">🎵 <select id="br"><option value="192">Аудио (MP3)</option><option value="320">MP3 320</option><option value="128">MP3 128</option></select></label></div>
+<div id="folder">Сохранять в: <span id="dir"></span> · <a onclick="send({cmd:'folder'})">изменить</a></div><div id="status"></div><div class="prog"><div id="fill"></div></div>
+<div class="three"><div class="box"><em>⚡</em><h3>Мгновенная загрузка</h3><p>Скачивай видео за<br>несколько секунд</p></div><div class="box"><em>💎</em><h3>Высокое качество</h3><p>До 4K и без потери<br>качества</p></div><div class="box"><em>🛡</em><h3>Безопасно и бесплатно</h3><p>Никакой рекламы<br>и скрытых платежей</p></div></div>
+<h2>Как это работает?<span>Всего 3 шага!</span></h2>
+<div class="three"><div class="box"><i class="num">1</i><em>🔗</em><h3>Скопируйте ссылку</h3><p>Возьмите ссылку<br>на нужное видео</p></div><span class="arr">→</span><div class="box"><i class="num">2</i><em>▶</em><h3>Вставьте и скачайте</h3><p>Нажмите кнопку<br>и подождите</p></div><span class="arr">→</span><div class="box"><i class="num">3</i><em>✔</em><h3>Готово!</h3><p>Видео сохранено<br>на вашем устройстве</p></div></div>
+<div class="hist" id="H"><div class="top"><span>🕘 История загрузок</span><button onclick="send({cmd:'clear'})">🗑 Очистить историю</button></div><div id="list"></div></div></div>
+<footer><svg viewBox="0 0 852 320"><path d="M0 130Q150 60 340 140T852 60V320H0Z" fill="#8b5cf6" opacity=".18"/><g stroke="#2a1c4a" stroke-width="10" fill="none"><path d="M665 105Q735 110 810 80M680 135H795M700 112V230M775 100V230"/></g><path d="M0 200Q200 150 420 220T852 190V320H0Z" fill="#8b5cf6" opacity=".12"/><g fill="#a78bfa" font-size="30"><text x="175" y="130">✦</text><text x="560" y="120">✦</text><text x="320" y="165">✦</text></g></svg>
+<div><span class="logo"><i></i>YT<b>Downloader</b><small>Скачивай. Смотри. Наслаждайся.</small></span><a onclick="alert('История хранится только на этом компьютере.')">Политика конфиденциальности</a><a onclick="alert('Ошибки чаще всего исправляет свежий yt-dlp.exe.')">Поддержка</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),send=m=>chrome.webview.postMessage(m);let audio=false,timer;
+const fit=()=>document.body.style.zoom=innerWidth/852;addEventListener('resize',fit);fit();
+function about(){alert('YTDownloader: видео, MP3 и плейлисты с YouTube.')}
+function mode(a){audio=a;$('pa').classList.toggle('on',a);$('pv').classList.toggle('on',!a)}
+for(const i of['type','q'])$(i).onfocus=$(i).onchange=()=>mode(false);$('br').onfocus=$('br').onchange=()=>mode(true);
+$('pv').onclick=()=>mode(false);$('pa').onclick=()=>mode(true);
+$('url').oninput=()=>{clearTimeout(timer);$('q').length=1;timer=setTimeout(()=>{const u=$('url').value.trim();if(u.startsWith('http'))send({cmd:'check',url:u})},700)};
+$('go').onclick=()=>{clearTimeout(timer);send({cmd:'download',url:$('url').value.trim(),audio,q:+$('q').value,br:$('br').value})};
+$('url').onkeydown=e=>{if(e.key=='Enter')$('go').click()};
+function el(t,txt,p){const e=document.createElement(t);e.textContent=txt;p.append(e);return e}
+chrome.webview.addEventListener('message',({data:m})=>{
+ if(m.type=='status'){$('status').textContent=m.text;$('status').style.color=m.error?'#f87171':''}
+ if(m.type=='progress')$('fill').style.width=m.value+'%';
+ if(m.type=='busy')$('go').disabled=m.value;
+ if(m.type=='folder')$('dir').textContent=m.path;
+ if(m.type=='art'){$('art').src=m.src;$('art').hidden=false}
+ if(m.type=='info'&&m.url==$('url').value.trim()){$('q').length=1;for(const h of m.heights)$('q').add(new Option(h+'p',h))}
+ if(m.type=='history'){const L=$('list');L.textContent='';if(!m.items.length)el('div','Пока пусто',L).className='item';
+  for(const x of m.items){const r=el('div','',L);r.className='item';el('img','',r).src=x.Thumb;const n=el('div','',r);n.className='info';el('h4',x.Title,n);el('div',x.Meta,n);el('div','✔ Готово • '+x.When,n);
+  for(const[t,c]of[['▶','play'],['📁','open'],['✕','remove']])el('button',t,r).onclick=()=>send({cmd:c,id:x.Id})}}
+});
+send({cmd:'ready'});
+</script></body></html>
