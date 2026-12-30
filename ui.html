@@ -1,75 +1,95 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><style>
-:root{--bg:#0f0b1a;--card:#19142a;--line:#2e2648;--tx:#f1eefa;--mu:#9d96b8;--ac:#8b5cf6;--al:#a78bfa;color-scheme:dark}
-.light{--bg:#f6f3ff;--card:#fff;--line:#ddd3f7;--tx:#1c1530;--mu:#6b6488;color-scheme:light}
-*{box-sizing:border-box;margin:0;font-family:"Segoe UI",sans-serif}
-body{background:var(--bg);color:var(--tx);width:852px;overflow-x:hidden}
-.w{padding:0 36px}button,select{cursor:pointer;color:inherit;font-size:15px;background:none;border:0}
-header{display:flex;align-items:center;gap:18px;height:94px}.logo{font-size:19px;font-weight:700;margin-right:20px}.logo b,h1 b,a{color:var(--al)}
-.logo i{display:inline-block;width:30px;height:34px;background:var(--ac);clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:middle;margin-right:12px}
-nav{padding:9px 20px;border-radius:20px;color:var(--mu);cursor:pointer}nav.on{background:#8b5cf633;color:var(--tx)}
-.round{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);margin-left:auto}
-.hero{height:362px;position:relative;padding-top:86px}h1{font-size:52px;line-height:1.1;position:relative;z-index:1}.hero p{font-size:22px;line-height:1.4;color:var(--mu);margin-top:20px}
-#art{position:absolute;right:-36px;top:0;width:440px;height:370px;object-fit:contain;object-position:bottom}
-.doodle{position:absolute;color:var(--al);font-size:44px;opacity:.6}
-.bar{display:flex;align-items:center;gap:18px;height:86px;padding:0 15px 0 28px;border-radius:26px;background:var(--card);border:1px solid var(--line);position:relative;box-shadow:0 0 40px #8b5cf630}
-.bar input{flex:1;background:none;border:0;outline:0;color:var(--tx);font-size:18px}
-#go{width:150px;height:58px;border-radius:16px;background:var(--ac);color:#fff;font-weight:600;font-size:17px}#go:disabled{opacity:.5}
-.pills{display:flex;justify-content:center;gap:18px;margin:26px 0 12px}
-.pill{height:54px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;padding:0 16px;gap:8px;min-width:146px}
-.pill.on{border-color:var(--al)}.pill select{outline:0;flex:1}option{background:var(--card)}.sep{width:1px;background:var(--line)}
-#folder,#status{text-align:center;color:var(--mu);font-size:13px;min-height:22px;overflow-wrap:anywhere}#folder a{cursor:pointer}
-.prog{height:6px;border-radius:3px;background:var(--line);margin:8px 0 26px;overflow:hidden}#fill{height:100%;width:0;background:var(--ac)}
-.three{display:flex;gap:19px;align-items:center}.box{flex:1;height:186px;border-radius:24px;background:var(--card);border:1px solid var(--line);text-align:center;padding-top:22px;position:relative}
-.box em{display:block;font-style:normal;font-size:38px;height:58px;color:var(--al)}.box h3{font-size:18px}.box p{color:var(--mu);font-size:14px;margin-top:8px;line-height:1.6}
-h2{font-size:38px;margin:92px 0 60px;display:flex;justify-content:space-between}h2 span{font:28px "Segoe Print",cursive;color:var(--al);transform:rotate(-7deg)}
-.num{position:absolute;top:-18px;left:calc(50% - 16px);width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;line-height:32px;font-weight:700}
-.arr{color:var(--al);font-size:28px}
-.hist{margin-top:72px;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:24px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:600}
-.item{display:flex;gap:28px;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
-.item img{width:202px;height:108px;object-fit:cover;border-radius:12px}.info{flex:1;min-width:0;color:var(--mu);font-size:14px;line-height:2.2}
-.info h4{color:var(--tx);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);margin-left:-14px}
-footer{position:relative;height:320px}footer svg{position:absolute;bottom:0;left:0;width:852px;height:320px}
-footer div{position:absolute;bottom:50px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:center}footer small{display:block;color:var(--mu);font-weight:400;margin-left:46px}
-</style><body>
-<div class="w"><header><div class="logo"><i></i>YT<b>Downloader</b></div>
-<nav class="on" onclick="scrollTo({top:0,behavior:'smooth'})">Главная</nav><nav onclick="H.scrollIntoView({behavior:'smooth'})">История</nav><nav onclick="about()">О нас</nav>
-<button class="round" title="Тема" onclick="document.documentElement.classList.toggle('light')">☼</button></header>
-<div class="hero"><img id="art" hidden><span class="doodle" style="right:40px;top:30px">♕</span><span class="doodle" style="right:390px;top:280px">♡</span><span class="doodle" style="right:0;top:240px">✦</span>
-<h1>Скачивай видео<br>с <b>YouTube</b> легко</h1><p>Быстро. Без лишних действий.<br>В высоком качестве.</p></div>
-<div class="bar"><span style="font-size:28px">🔗</span><input id="url" placeholder="Вставьте ссылку на видео с YouTube..."><button id="go">⤓ Скачать</button></div>
-<div class="pills"><label class="pill on" id="pv">🎥 <select id="type"><option>Видео</option></select></label>
-<label class="pill"><select id="q"><option value="0">Лучшее</option></select></label><span class="sep"></span>
-<label class="pill" id="pa">🎵 <select id="br"><option value="192">Аудио (MP3)</option><option value="320">MP3 320</option><option value="128">MP3 128</option></select></label></div>
-<div id="folder">Сохранять в: <span id="dir"></span> · <a onclick="send({cmd:'folder'})">изменить</a></div><div id="status"></div><div class="prog"><div id="fill"></div></div>
-<div class="three"><div class="box"><em>⚡</em><h3>Мгновенная загрузка</h3><p>Скачивай видео за<br>несколько секунд</p></div><div class="box"><em>💎</em><h3>Высокое качество</h3><p>До 4K и без потери<br>качества</p></div><div class="box"><em>🛡</em><h3>Безопасно и бесплатно</h3><p>Никакой рекламы<br>и скрытых платежей</p></div></div>
-<h2>Как это работает?<span>Всего 3 шага!</span></h2>
-<div class="three"><div class="box"><i class="num">1</i><em>🔗</em><h3>Скопируйте ссылку</h3><p>Возьмите ссылку<br>на нужное видео</p></div><span class="arr">→</span><div class="box"><i class="num">2</i><em>▶</em><h3>Вставьте и скачайте</h3><p>Нажмите кнопку<br>и подождите</p></div><span class="arr">→</span><div class="box"><i class="num">3</i><em>✔</em><h3>Готово!</h3><p>Видео сохранено<br>на вашем устройстве</p></div></div>
-<div class="hist" id="H"><div class="top"><span>🕘 История загрузок</span><button onclick="send({cmd:'clear'})">🗑 Очистить историю</button></div><div id="list"></div></div></div>
-<footer><svg viewBox="0 0 852 320"><path d="M0 130Q150 60 340 140T852 60V320H0Z" fill="#8b5cf6" opacity=".18"/><g stroke="#2a1c4a" stroke-width="10" fill="none"><path d="M665 105Q735 110 810 80M680 135H795M700 112V230M775 100V230"/></g><path d="M0 200Q200 150 420 220T852 190V320H0Z" fill="#8b5cf6" opacity=".12"/><g fill="#a78bfa" font-size="30"><text x="175" y="130">✦</text><text x="560" y="120">✦</text><text x="320" y="165">✦</text></g></svg>
-<div><span class="logo"><i></i>YT<b>Downloader</b><small>Скачивай. Смотри. Наслаждайся.</small></span><a onclick="alert('История хранится только на этом компьютере.')">Политика конфиденциальности</a><a onclick="alert('Ошибки чаще всего исправляет свежий yt-dlp.exe.')">Поддержка</a></div></footer>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT Downloader</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d12;--surface:#15151d;--surface2:#1b1b25;--line:#292936;--text:#f4f2fb;--muted:#9291a2;--purple:#9568ff;--purple2:#b49aff;--green:#73d6a0;--danger:#ff777f;--shadow:0 18px 60px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 4%,#30204a55 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple2);outline-offset:3px}
+.shell{width:min(100% - 48px,1040px);margin:auto}header{height:82px;display:flex;align-items:center;gap:34px;border-bottom:1px solid #ffffff0b}.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:750;letter-spacing:-.4px}.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#b99cff,#7542df);display:grid;place-items:center;box-shadow:0 5px 22px #9568ff55}.brand-mark svg{width:17px;fill:white}.brand span span{color:var(--purple2)}nav{display:flex;gap:8px}nav button,.theme{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:10px}nav button.active,nav button:hover,.theme:hover{color:var(--text);background:#ffffff0b}.theme{margin-left:auto;border:1px solid var(--line);width:40px;height:40px;padding:0;font-size:18px}
+.hero{padding:76px 0 42px;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #9568ff44;background:#9568ff12;color:var(--purple2);padding:7px 11px;border-radius:99px;font-size:12px;font-weight:650;letter-spacing:.3px}.dot{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-2.3px;line-height:1.08;margin:22px 0 15px;font-weight:760}h1 span{background:linear-gradient(90deg,#c3aaff,#8d5bff);background-clip:text;color:transparent}.lead{color:var(--muted);font-size:16px;max-width:520px;margin:0;line-height:1.7}.hero-orb{position:absolute;width:270px;height:270px;right:4%;top:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bba0ff55,#8654f522 38%,transparent 70%);filter:blur(4px);pointer-events:none}.hero-orb:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#c5afff;font-size:74px;text-shadow:0 0 55px #9568ff;transform:translateX(5px)}
+.download-card{position:relative;background:linear-gradient(145deg,#1a1923,#14141c);border:1px solid #ffffff14;border-radius:20px;padding:20px;box-shadow:var(--shadow)}.url-row{display:flex;align-items:center;gap:13px;background:#0e0e15;border:1px solid var(--line);border-radius:13px;padding:7px 8px 7px 15px}.link-icon{color:var(--purple2);font-size:19px}.url-row input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:15px;padding:12px 0}.url-row input::placeholder{color:#696879}#go{border:0;border-radius:10px;background:linear-gradient(135deg,#a47cff,#8050ed);padding:13px 22px;font-weight:700;box-shadow:0 6px 20px #9568ff35;transition:.2s}#go:hover{filter:brightness(1.1);transform:translateY(-1px)}#go:disabled{opacity:.5;cursor:wait;transform:none}.options{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}.option{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:#ffffff05;color:var(--muted)}.option.active{border-color:#9568ff88;background:#9568ff12;color:var(--text)}.option select{border:0;background:transparent;color:var(--text);outline:0;max-width:160px}.option option{background:#1b1b25;color:var(--text)}.option .ico{color:var(--purple2)}.option-spacer{flex:1}#folder,#status{font-size:12px;color:var(--muted);margin:13px 3px 0;overflow-wrap:anywhere}#folder a{color:var(--purple2);cursor:pointer;text-decoration:none}#folder a:hover{text-decoration:underline}#status{min-height:18px}#status.error{color:var(--danger)}.progress{height:4px;background:#ffffff0c;border-radius:9px;overflow:hidden;margin:12px 2px 0}#fill{height:100%;width:0;background:linear-gradient(90deg,#8150e9,#c0a6ff);border-radius:9px;transition:width .2s}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:28px 0 0}.benefit{display:flex;gap:13px;align-items:flex-start;padding:17px;border:1px solid #ffffff0d;border-radius:14px;background:#ffffff04}.benefit-icon{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#9568ff18;color:var(--purple2);display:grid;place-items:center;font-size:17px}.benefit strong{display:block;font-size:13px;margin:1px 0 4px}.benefit p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.history{margin:70px 0 0;padding-bottom:50px;scroll-margin-top:24px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.section-title{font-size:23px;font-weight:720;letter-spacing:-.6px}.section-sub{color:var(--muted);font-size:12px;margin-top:3px}.clear{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:transparent;color:var(--muted);font-size:12px}.clear:hover{color:var(--danger);border-color:#ff777f55}.history-panel{border:1px solid #ffffff12;background:var(--surface);border-radius:16px;overflow:hidden}#list:empty:after{content:"Здесь появятся скачанные видео и аудио";display:block;padding:28px;text-align:center;color:var(--muted)}.item{display:flex;align-items:center;gap:16px;padding:15px 17px;border-bottom:1px solid #ffffff0b;min-width:0}.item:last-child{border-bottom:0}.item img{width:116px;height:66px;object-fit:cover;border-radius:9px;background:#252431;flex:none}.info{flex:1;min-width:0;color:var(--muted);font-size:12px;line-height:1.8}.info h4{font-size:14px;color:var(--text);font-weight:650;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-actions{display:flex;gap:7px}.item button{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#ffffff05;color:var(--muted);font-size:14px}.item button:hover{border-color:#9568ff88;color:var(--purple2)}
+footer{border-top:1px solid #ffffff0b;padding:22px 0 28px;color:var(--muted);font-size:12px}.foot{display:flex;align-items:center;justify-content:space-between;gap:20px}.foot .brand{font-size:14px;color:var(--text)}.foot .brand-mark{width:27px;height:27px;border-radius:8px}.foot-links{display:flex;gap:20px}.foot a{color:var(--muted);text-decoration:none;cursor:pointer}.foot a:hover{color:var(--purple2)}
+@media(max-width:700px){.shell{width:min(100% - 30px,560px)}header{height:68px;gap:12px}.brand{font-size:15px}nav{margin-left:auto;gap:0}nav button{padding:8px;font-size:12px}.theme{width:34px;height:34px;margin-left:0}.hero{padding:54px 0 30px}.hero-orb{right:-55px;top:50px;width:190px;height:190px;opacity:.65}.lead{font-size:14px;max-width:390px}.download-card{padding:13px;border-radius:15px}.url-row{gap:9px;padding-left:11px}#go{padding:12px 14px}.url-row input{font-size:13px}.benefits{grid-template-columns:1fr;gap:8px;margin-top:16px}.benefit{padding:12px}.history{margin-top:48px}.section-title{font-size:20px}.item{gap:10px;padding:12px}.item img{width:86px;height:55px}.item-actions{gap:4px}.item button{width:30px;height:30px}.foot{align-items:flex-start;flex-direction:column}.foot-links{gap:15px}}
+@media(max-width:420px){nav button:last-child{display:none}.hero-orb{opacity:.35}.options{gap:7px}.option{padding:0 9px;font-size:12px}.option select{max-width:125px}.item img{width:70px;height:48px}.item-actions{flex-direction:column}.info h4{font-size:12px}}
+body.light-preview{--bg:#f4f2fa;--surface:#fff;--surface2:#f8f6ff;--line:#ded9eb;--text:#211b30;--muted:#777184;background:radial-gradient(ellipse at 75% 4%,#c9b5ff55 0,transparent 34%),var(--bg);color:var(--text)}body.light-preview header,body.light-preview footer{border-color:#211b3014}body.light-preview .download-card{background:linear-gradient(145deg,#fff,#f8f6ff);border-color:#211b3015}body.light-preview .url-row{background:#f5f3fa;border-color:var(--line)}body.light-preview .url-row input{color:var(--text)}body.light-preview .option{background:#fff}body.light-preview .option select{color:var(--text)}body.light-preview .benefit{background:#ffffffaa;border-color:#211b3012}body.light-preview .history-panel{background:#fff;border-color:#211b3015}body.light-preview .item{border-color:#211b3010}body.light-preview .item h4{color:var(--text)}body.light-preview .item button{background:#f8f6ff}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></div><span>YT<span>Downloader</span></span></div>
+  <nav><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">Главная</button><button onclick="$('H').scrollIntoView({behavior:'smooth'})">История</button><button onclick="about()">О программе</button></nav>
+  <button class="theme" title="Переключить тему" onclick="toggleTheme()">☼</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-orb"></div>
+    <div class="eyebrow"><span class="dot"></span> ПРОСТОЙ ЗАГРУЗЧИК YOUTUBE</div>
+    <h1>Твои видео.<br><span>Твоё качество.</span></h1>
+    <p class="lead">Сохраняй любимые видео и музыку с YouTube — быстро, удобно и без лишних действий.</p>
+  </section>
+  <section class="download-card" aria-label="Загрузка видео">
+    <div class="url-row"><span class="link-icon">↗</span><input id="url" type="text" placeholder="Вставь ссылку на YouTube…" autocomplete="off" spellcheck="false"><button id="go">↓ Скачать</button></div>
+    <div class="options">
+      <label class="option active" id="pv"><span class="ico">▣</span><select id="type" aria-label="Тип загрузки"><option>Видео</option></select></label>
+      <label class="option"><span class="ico">◈</span><select id="q" aria-label="Качество видео"><option value="0">Лучшее качество</option></select></label>
+      <span class="option-spacer"></span>
+      <label class="option" id="pa"><span class="ico">♫</span><select id="br" aria-label="Качество аудио"><option value="192">MP3 · 192 kbps</option><option value="320">MP3 · 320 kbps</option><option value="128">MP3 · 128 kbps</option></select></label>
+    </div>
+    <div id="folder">Папка сохранения: <span id="dir"></span> · <a onclick="send({cmd:'folder'})">Изменить</a></div>
+    <div id="status" aria-live="polite"></div>
+    <div class="progress"><div id="fill"></div></div>
+  </section>
+  <section class="benefits">
+    <div class="benefit"><div class="benefit-icon">ϟ</div><div><strong>Быстро и просто</strong><p>Вставь ссылку и нажми одну кнопку.</p></div></div>
+    <div class="benefit"><div class="benefit-icon">◇</div><div><strong>Выбор качества</strong><p>Сохраняй видео в доступном разрешении.</p></div></div>
+    <div class="benefit"><div class="benefit-icon">♫</div><div><strong>Видео или MP3</strong><p>Загружай ролики или только аудио.</p></div></div>
+  </section>
+  <section class="history" id="H">
+    <div class="section-head"><div><div class="section-title">История загрузок</div><div class="section-sub">Недавно сохранённые файлы на этом компьютере</div></div><button class="clear" onclick="send({cmd:'clear'})">⌫ Очистить историю</button></div>
+    <div class="history-panel"><div id="list"></div></div>
+  </section>
+</main>
+<footer><div class="foot"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></div><span>YT<span>Downloader</span></span></div><div>Скачивай. Смотри. Наслаждайся.</div><div class="foot-links"><a onclick="alert('История загрузок хранится локально на этом компьютере.')">Конфиденциальность</a><a onclick="alert('Если загрузка не работает, попробуй обновить yt-dlp.exe.')">Помощь</a></div></div></footer>
+</div>
 <script>
-const $=i=>document.getElementById(i),send=m=>chrome.webview.postMessage(m);let audio=false,timer;
-const fit=()=>document.body.style.zoom=innerWidth/852;addEventListener('resize',fit);fit();
-function about(){alert('YTDownloader: видео, MP3 и плейлисты с YouTube.')}
-function mode(a){audio=a;$('pa').classList.toggle('on',a);$('pv').classList.toggle('on',!a)}
-for(const i of['type','q'])$(i).onfocus=$(i).onchange=()=>mode(false);$('br').onfocus=$('br').onchange=()=>mode(true);
-$('pv').onclick=()=>mode(false);$('pa').onclick=()=>mode(true);
-$('url').oninput=()=>{clearTimeout(timer);$('q').length=1;timer=setTimeout(()=>{const u=$('url').value.trim();if(u.startsWith('http'))send({cmd:'check',url:u})},700)};
+const $=id=>document.getElementById(id);
+const send=message=>{if(window.chrome&&chrome.webview)chrome.webview.postMessage(message)};
+let audio=false,timer;
+function about(){alert('YTDownloader — приложение для загрузки видео и аудио с YouTube.')}
+function toggleTheme(){document.body.classList.toggle('light-preview')}
+function mode(isAudio){audio=isAudio;$('pa').classList.toggle('active',isAudio);$('pv').classList.toggle('active',!isAudio)}
+$('type').onchange=()=>mode(false);$('q').onchange=()=>mode(false);$('br').onchange=()=>mode(true);
+$('pv').addEventListener('click',e=>{if(e.target.tagName!=='SELECT')mode(false)});
+$('pa').addEventListener('click',e=>{if(e.target.tagName!=='SELECT')mode(true)});
+$('url').oninput=()=>{clearTimeout(timer);$('q').length=1;timer=setTimeout(()=>{const url=$('url').value.trim();if(/^https?:\/\//i.test(url))send({cmd:'check',url})},650)};
 $('go').onclick=()=>{clearTimeout(timer);send({cmd:'download',url:$('url').value.trim(),audio,q:+$('q').value,br:$('br').value})};
-$('url').onkeydown=e=>{if(e.key=='Enter')$('go').click()};
-function el(t,txt,p){const e=document.createElement(t);e.textContent=txt;p.append(e);return e}
-chrome.webview.addEventListener('message',({data:m})=>{
- if(m.type=='status'){$('status').textContent=m.text;$('status').style.color=m.error?'#f87171':''}
- if(m.type=='progress')$('fill').style.width=m.value+'%';
- if(m.type=='busy')$('go').disabled=m.value;
- if(m.type=='folder')$('dir').textContent=m.path;
- if(m.type=='art'){$('art').src=m.src;$('art').hidden=false}
- if(m.type=='info'&&m.url==$('url').value.trim()){$('q').length=1;for(const h of m.heights)$('q').add(new Option(h+'p',h))}
- if(m.type=='history'){const L=$('list');L.textContent='';if(!m.items.length)el('div','Пока пусто',L).className='item';
-  for(const x of m.items){const r=el('div','',L);r.className='item';el('img','',r).src=x.Thumb;const n=el('div','',r);n.className='info';el('h4',x.Title,n);el('div',x.Meta,n);el('div','✔ Готово • '+x.When,n);
-  for(const[t,c]of[['▶','play'],['📁','open'],['✕','remove']])el('button',t,r).onclick=()=>send({cmd:c,id:x.Id})}}
-});
-send({cmd:'ready'});
-</script></body></html>
+$('url').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+function make(tag,text,parent){const node=document.createElement(tag);if(text!==null)node.textContent=text;parent.append(node);return node}
+if(window.chrome&&chrome.webview){chrome.webview.addEventListener('message',({data:m})=>{
+  if(m.type==='status'){$('status').textContent=m.text;$('status').classList.toggle('error',!!m.error)}
+  if(m.type==='progress')$('fill').style.width=Math.max(0,Math.min(100,Number(m.value)||0))+'%';
+  if(m.type==='busy')$('go').disabled=!!m.value;
+  if(m.type==='folder')$('dir').textContent=m.path||'';
+  if(m.type==='art'){const art=new Image();art.src=m.src}
+  if(m.type==='info'&&m.url===$('url').value.trim()){$('q').length=1;for(const height of (m.heights||[]))$('q').add(new Option(height+'p',height))}
+  if(m.type==='history'){
+    const list=$('list');list.textContent='';
+    for(const item of (m.items||[])){
+      const row=make('div',null,list);row.className='item';
+      const thumb=make('img',null,row);thumb.alt='';thumb.src=item.Thumb||'';
+      const info=make('div',null,row);info.className='info';
+      make('h4',item.Title||'Без названия',info);make('div',item.Meta||'',info);make('div','✓ Готово · '+(item.When||''),info);
+      const actions=make('div',null,row);actions.className='item-actions';
+      for(const [label,command,title] of [['▶','play','Открыть файл'],['↗','open','Открыть папку'],['×','remove','Удалить из истории']]){const button=make('button',label,actions);button.title=title;button.onclick=()=>send({cmd:command,id:item.Id})}
+    }
+  }
+});send({cmd:'ready'});}
+</script>
+</body>
+</html>
